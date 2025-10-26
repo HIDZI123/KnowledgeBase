@@ -1,0 +1,36 @@
+# List of target repositories
+target_repos:
+  - owner: "facebook"
+    repo: "react"
+    enabled: true
+  - owner: "vercel"
+    repo: "next.js"
+    enabled: true
+
+# Scraping configuration
+scraping:
+  interval_hours: 2
+  max_relases_per_run: 10
+  breaking_change_keywords:
+    - "breaking change"
+    - "deprecated"
+    - "removed"
+
+# Embedding configuration
+embedding:
+  chunk_size: 512
+  chunk_overlap: 128
+  strategy: "fixed_size"
+
+# ChromaDB configuration
+chromadb:
+  collection_prefix: "releases_"
+  distance_prefix: "cosine"
+  n_results: 10
+
+# RAG (Retrieval-Augmented Generation) configuration
+rag:
+  top_k: 10
+  min_similarity_score: 0.7
+  temperature: 0.5
+  max_token: 1500
